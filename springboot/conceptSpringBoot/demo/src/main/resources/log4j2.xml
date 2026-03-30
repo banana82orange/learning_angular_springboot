@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+<Appenders>
+    <Console name="Console" target="SYSTEM_OUT">
+        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1} - %m%n"/>
+    </Console>
+</Appenders>
+    <SpringProfile name="dev">
+        <Loggers>
+            <Root level="info">
+                <AppenderRef ref="Console"/>
+            </Root>
+        </Loggers>
+    </SpringProfile>
+
+    <SpringProfile name="prod">
+        <Loggers>
+            <Root level="info">
+                <AppenderRef ref="FileLogger"/>
+            </Root>
+        </Loggers>
+    </SpringProfile>
+
+</Configuration>
