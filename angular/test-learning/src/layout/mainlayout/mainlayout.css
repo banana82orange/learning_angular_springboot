@@ -1,0 +1,27 @@
+a {
+    color: red;
+    text-decoration: none;
+}
+
+a:hover {
+    color: green;
+    cursor: pointer;
+    background-color: red;
+}
+
+.nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+}
+
+.menu {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}

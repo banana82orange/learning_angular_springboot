@@ -1,0 +1,16 @@
+<section class="container">
+    <article class="row">
+
+        <button class="col-6" mat-button (click)="changeUser()">เปลี่ยน User</button>
+
+        <div class="col-12">
+            <p>mainpage works!</p>
+            <app-user-profile-component [userId]="currentUserId"
+                [userIdSignal]="currentUserId"></app-user-profile-component>
+        </div>
+        <button class="col-6" mat-button (click)="changeUserService()">เปลี่ยน root service User</button>
+    </article>
+    <p>{{ 'app.hello' | translate: { value: 'World' } }}</p>
+    <p>{{ 'app.title' | translate }}</p>
+    <button mat-button (click)="getText()">getText</button>
+</section>

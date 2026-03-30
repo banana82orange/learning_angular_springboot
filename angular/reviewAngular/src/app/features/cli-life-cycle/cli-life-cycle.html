@@ -1,0 +1,17 @@
+<section>
+    <h1>CLI Life Cycle</h1>
+    <p>constructor</p>
+    <p>ngOnInit</p>
+    <p>ngOnChanges</p>
+    <p>ngDoCheck</p>
+    <p>ngAfterContentInit</p>
+    <p>ngAfterContentChecked</p>
+    <p>ngAfterViewInit</p>
+    <p>ngAfterViewChecked</p>
+    <p>ngOnDestroy</p>
+    <mat-card>
+        <app-input-text [input]="simpleText" (onInputChange)="onInputChange()"></app-input-text>
+        <button mat-button (click)="onIncrement()">Increment</button>
+        <p>coutner: {{ coutner() }}</p>
+    </mat-card>
+</section>

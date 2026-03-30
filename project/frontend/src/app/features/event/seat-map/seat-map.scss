@@ -1,0 +1,88 @@
+.seat-map-container {
+  background: rgba(22, 14, 42, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(180, 79, 232, 0.15);
+  border-radius: var(--radius-xl);
+  padding: 48px 32px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+// ── Stage ─────────────────────────────────────
+.stage-wrapper {
+  margin-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.stage-curve {
+  width: 100%;
+  max-width: 600px;
+  height: 24px;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 232, 0.4), transparent);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 4px 24px rgba(0, 212, 232, 0.5);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 4px;
+    background: #00d4e8;
+    border-radius: 2px;
+    box-shadow: 0 0 16px #00d4e8, 0 0 32px #00d4e8;
+  }
+}
+
+.stage-glow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 100px;
+  background: radial-gradient(ellipse at top, rgba(0, 212, 232, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.stage-label {
+  margin-top: 16px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+}
+
+// ── Grid ──────────────────────────────────────
+.grid-scroll {
+  overflow-x: auto;
+  padding-bottom: 16px;
+
+  &::-webkit-scrollbar { height: 6px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb { 
+    background: rgba(180, 79, 232, 0.3); 
+    border-radius: 4px; 
+  }
+}
+
+.seat-grid {
+  display: grid;
+  gap: 12px;
+  min-width: 600px; // ensure it doesn't shrink too much on mobile
+  margin: 0 auto;
+  justify-content: center;
+}
+
+// Optional layout helpers: aisle spacing
+:host ::ng-deep .aisle-right {
+  margin-right: 32px;
+}

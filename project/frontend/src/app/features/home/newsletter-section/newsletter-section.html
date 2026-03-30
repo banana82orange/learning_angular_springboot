@@ -1,0 +1,28 @@
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-inner row align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <h2 class="newsletter-title">Join the Vibe.<br />Get Backstage.</h2>
+        <p class="newsletter-text">Be the first to know about secret shows, early-bird tickets, and exclusive meet-and-greets. Join our community of 50k+ music lovers.</p>
+      </div>
+      <div class="col-lg-6">
+        <form class="newsletter-form" (submit)="submit(); $event.preventDefault()">
+          <div class="input-wrapper" [class.error]="emailControl.invalid && emailControl.touched">
+            <input
+              type="email"
+              [formControl]="emailControl"
+              placeholder="your@email.com"
+              class="form-input"
+            />
+            <button type="submit" class="submit-btn" [class.success]="submitted">
+              {{ submitted ? 'Subscribed!' : 'Sign Up Now' }}
+            </button>
+          </div>
+          @if (emailControl.invalid && emailControl.touched) {
+            <div class="error-msg">Please enter a valid email address.</div>
+          }
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

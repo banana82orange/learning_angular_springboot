@@ -1,0 +1,48 @@
+<section>
+    <!-- header -->
+    <div>
+        <div>topics</div>
+        <ul>
+            <li>signal</li>
+            <li>computed</li>
+            <li>effect</li>
+        </ul>
+        <h1>Normal value from signal</h1>
+        <p>{{username()}}</p>
+        <!-- for pipes  -->
+        <h1>with pipes </h1>
+        <p>{{username() | thaiBath}}</p>
+        <h1>with directive </h1>
+        <!-- for directive -->
+        <p>{{username()}}</p>
+    </div>
+
+    <article>
+        <button (click)="onChange()">set username</button>
+        <button (click)="onUpdate()">update username</button>
+        <button (click)="onClearName()">clear username</button>
+        <button [disabled]="onChangeStyles()">edit styles</button>
+        <p [style.background-color]="onChangeColor()">
+            long text etc
+        </p>
+    </article>
+
+    <article>
+        <div class="detail-user">
+            <h1>detail user</h1>
+            <app-text-box [username]="username()" [email]="email()" (resule)="callFunction($event)" />
+        </div>
+
+        <button appChnageColor maincolor='blue'>test change color this box</button>
+
+    </article>
+
+
+</section>
+
+<!-- Note!!! -->
+<!-- 
+ {{}} interpolation from type script to html value
+ () html to type script 
+ [] type script to property of element
+  -->

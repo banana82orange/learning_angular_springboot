@@ -1,0 +1,97 @@
+<!-- header or navagate -->
+<header>
+    <mat-toolbar color="primary" class="shadow-sm sticky-top">
+
+        <div class="container-fluid d-flex align-items-center">
+
+            <!-- logo -->
+            <div class="d-flex align-items-center me-3">
+                <mat-icon>rocket_launch</mat-icon>
+                <span class="ms-2 fw-bold">MyApp</span>
+            </div>
+
+            <!-- desktop menu -->
+            <div class="d-none d-md-flex gap-3">
+
+                <button mat-button routerLink="/">Home</button>
+                <button mat-button routerLink="/simpole">Simpole</button>
+
+            </div>
+
+            <!-- spacer -->
+            <span class="flex-grow-1"></span>
+
+            <!-- actions -->
+            <div class="d-none d-md-flex align-items-center gap-2">
+
+                <button mat-icon-button>
+                    <mat-icon>search</mat-icon>
+                </button>
+
+                <button mat-icon-button>
+                    <mat-icon>notifications</mat-icon>
+                </button>
+
+                <button mat-button [matMenuTriggerFor]="userMenu">
+
+                    <mat-icon>account_circle</mat-icon>
+                    Profile
+
+                </button>
+
+            </div>
+
+            <!-- mobile menu button -->
+            <button mat-icon-button class="d-md-none" (click)="toggleMenu()">
+
+                <mat-icon>menu</mat-icon>
+
+            </button>
+
+        </div>
+
+    </mat-toolbar>
+
+    <!-- mobile menu -->
+    @if(mobileMenu){
+    <div class="mobile-menu shadow-sm">
+
+        <button mat-button routerLink="/">Home</button>
+        <button mat-button routerLink="/products">Products</button>
+        <button mat-button routerLink="/docs">Docs</button>
+        <button mat-button routerLink="/about">About</button>
+
+    </div>
+    }
+
+    <!-- user menu -->
+
+    <mat-menu #userMenu="matMenu">
+
+        <button mat-menu-item>
+            <mat-icon>person</mat-icon>
+            Profile
+        </button>
+
+        <button mat-menu-item>
+            <mat-icon>settings</mat-icon>
+            Settings
+        </button>
+
+        <button mat-menu-item>
+            <mat-icon>logout</mat-icon>
+            Logout
+        </button>
+
+    </mat-menu>
+
+
+    <main class="container-fluid ">
+        <router-outlet></router-outlet>
+    </main>
+
+    <!-- footer -->
+    <footer>
+
+    </footer>
+</header>

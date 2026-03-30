@@ -1,0 +1,50 @@
+:host {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+
+  &.status-available {
+    background: rgba(0, 212, 232, 0.15);
+    border: 1px solid rgba(0, 212, 232, 0.3);
+
+    &:hover {
+      background: rgba(0, 212, 232, 0.3);
+      border-color: var(--accent-secondary);
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(0, 212, 232, 0.4);
+    }
+  }
+
+  &.status-reserved {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    cursor: not-allowed;
+  }
+
+  &.status-sold {
+    background: #ff3366;
+    border: 1px solid #ff0044;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &.status-selected {
+    background: var(--accent-secondary);
+    border: 2px solid white;
+    transform: scale(1.1);
+    box-shadow: 0 0 16px rgba(0, 212, 232, 0.8), 0 0 32px rgba(0, 212, 232, 0.4);
+    z-index: 2;
+
+    .seat-inner {
+      position: absolute;
+      inset: 4px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 2px;
+    }
+  }
+}

@@ -1,0 +1,42 @@
+<div class="order-summary-card">
+  <div class="summary-header">
+    <span class="label">ORDER SUMMARY</span>
+  </div>
+
+  <div class="summary-content">
+    <div class="price-row">
+      <div class="count-block">
+        <span class="count">{{ selectedSeats.length }}</span>
+        <span class="count-label">Selected</span>
+      </div>
+      <div class="total-block">
+        <span class="total-price">${{ finalTotal | number:'1.2-2' }}</span>
+        @if (processingFee() > 0) {
+          <span class="fee-label">+ ${{ processingFee() | number:'1.2-2' }} processing fees</span>
+        }
+      </div>
+    </div>
+
+    @if (selectedSeats.length > 0) {
+      <div class="seats-detail">
+        {{ seatsSummary }}
+      </div>
+    }
+
+    <div class="ticket-info">
+      <i class="bi bi-ticket-perforated-fill"></i>
+      <div>
+        <strong>Instant E-Ticket</strong>
+        <span>Available immediately after checkout</span>
+      </div>
+    </div>
+
+    <button class="checkout-btn" [disabled]="selectedSeats.length === 0">
+      PROCEED TO BOOKING <i class="bi bi-arrow-right"></i>
+    </button>
+  </div>
+
+  <div class="safe-checkout">
+    SAFE & SECURE CHECKOUT POWERED BY NEOPAY
+  </div>
+</div>

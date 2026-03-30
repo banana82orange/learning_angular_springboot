@@ -1,0 +1,32 @@
+<section>
+    <div>section loadding with normal call</div>
+    @if( users$ |async ; as users)
+    {
+    <div>
+        <ul>
+            @for (user of users; track user.id) {
+            <li>{{user.name}}</li>
+            }
+            @empty {
+            <li>
+                empty user
+            </li>
+            }
+
+        </ul>
+    </div>
+    }@else {
+    <p>กำลังโหลดข้อมูล...</p>
+    }
+    <div>load with model and intial value</div>
+    @if( user())
+    {
+    <div>{{user().id }}</div>
+    <div>{{user().name }}</div>
+    <div>{{user().bio }}</div>
+    }
+    @else {
+    <p>กำลังโหลดข้อมูล...</p>
+    }
+
+</section>

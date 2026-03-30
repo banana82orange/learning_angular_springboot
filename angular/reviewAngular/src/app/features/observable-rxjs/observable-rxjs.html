@@ -1,0 +1,49 @@
+<section>
+    <article>
+        <mat-card-header>
+            <mat-card-title>Observable Rxjs</mat-card-title>
+        </mat-card-header>
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>Get Posts</mat-card-title>
+            </mat-card-header>
+            <mat-tab-group>
+                <mat-tab label="Tab 1">
+                    <mat-card-content>
+                        <mat-form-field>
+                            <mat-label>Binding Input</mat-label>
+                            <input matInput [(ngModel)]="bindingInputTrigger">
+                        </mat-form-field>
+                        <button mat-button (click)="getPostsWithToSignal()">Get Posts</button>
+                        <button mat-button (click)="clearPostsWithToSignal()">Clear Posts</button>
+                        @for (post of signalPostsWithToSignal(); track post.id) {
+                        <p>{{post.title}}</p>
+                        }
+
+                    </mat-card-content>
+                </mat-tab>
+                <mat-tab label="Tab 2">
+                    <mat-card-content>
+                        <mat-form-field>
+                            <mat-label>Binding Input</mat-label>
+                            <input matInput [(ngModel)]="bindingInput">
+                        </mat-form-field>
+                        <button mat-button (click)="getPosts()">Get Posts</button>
+                        <button mat-button (click)="clearPosts()">Clear Posts</button>
+                        @for (post of signalPosts(); track post.id) {
+                        <p>{{post.title}}</p>
+                        }
+                    </mat-card-content>
+                </mat-tab>
+            </mat-tab-group>
+        </mat-card>
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>Post Posts</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <button mat-raised-button color="primary" (click)="postPosts()">Post Posts</button>
+            </mat-card-content>
+        </mat-card>
+    </article>
+</section>

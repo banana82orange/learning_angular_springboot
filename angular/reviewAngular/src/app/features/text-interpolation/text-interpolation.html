@@ -1,0 +1,9 @@
+<section>
+    <h1>{{ title }}</h1>
+    <p>Age: {{ age }}</p>
+    <p>Is Student: {{ isStudent }}</p>
+    <p>message: {{ message }}</p>
+    <p>message2: {{ message2() }}</p>
+    <p>computedMessage: {{ computedMessage() }}</p>
+    <button mat-button (click)="getGreeting()" [style.color]='changeColor()'>Get Greeting</button>
+</section>

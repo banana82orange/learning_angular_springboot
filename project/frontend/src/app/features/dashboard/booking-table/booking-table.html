@@ -1,0 +1,37 @@
+<div class="table-responsive">
+  <table class="booking-table">
+    <thead>
+      <tr>
+        <th>ORDER ID</th>
+        <th>CUSTOMER</th>
+        <th>EVENT</th>
+        <th>PURCHASE DATE</th>
+        <th>QTY</th>
+        <th>AMOUNT</th>
+        <th>STATUS</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (booking of bookings; track booking.id) {
+        <tr>
+          <td class="id-col">{{ booking.id }}</td>
+          <td>
+            <div class="user-cell">
+              <div class="avatar">{{ booking.avatar }}</div>
+              <span class="name">{{ booking.user }}</span>
+            </div>
+          </td>
+          <td class="event-col">{{ booking.event }}</td>
+          <td class="date-col">{{ booking.date }}</td>
+          <td class="qty-col">{{ booking.qty }}</td>
+          <td class="amount-col">${{ booking.amount }}</td>
+          <td>
+            <span class="status-badge" [class]="booking.status.toLowerCase()">
+              {{ booking.status }}
+            </span>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

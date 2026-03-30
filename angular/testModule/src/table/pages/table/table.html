@@ -1,0 +1,80 @@
+<div class="sit-container">
+    <mat-card style="margin-bottom: 15px" [formGroup]="form">
+        <div class="row">
+            <div class="col-md-6 col-lg-3">
+                <div fxLayout="column" sit-validate-input="arrDateFrom">
+                    <sit-label [require]="true">
+                        <span>Arrival Date From</span>
+                    </sit-label>
+                    <mat-form-field class="w-100" appearance="outline">
+                        <input formControlName="arrDateFrom" matInput [matDatepicker]="arDateFrom"
+                            [datePicker]="arDateFrom" />
+                        <mat-datepicker-toggle matSuffix [for]="arDateFrom">
+                        </mat-datepicker-toggle>
+                        <mat-datepicker #arDateFrom color="primary"></mat-datepicker>
+                    </mat-form-field>
+                    <sit-helper [control]="this.form.get('arrDateFrom')"></sit-helper>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div fxLayout="column" sit-validate-input="arrDateTo">
+                    <sit-label [require]="true">
+                        <span>Arrival Date To</span>
+                    </sit-label>
+                    <mat-form-field class="w-100" appearance="outline">
+                        <input formControlName="arrDateTo" matInput [matDatepicker]="arDateTo"
+                            [datePicker]="arDateTo" />
+                        <mat-datepicker-toggle matSuffix [for]="arDateTo">
+                        </mat-datepicker-toggle>
+                        <mat-datepicker #arDateTo color="primary"></mat-datepicker>
+                    </mat-form-field>
+                    <sit-helper [control]="this.form.get('arrDateTo')" hint=""></sit-helper>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div fxLayout="column" sit-validate-input="depDateFrom">
+                    <sit-label [require]="true">
+                        <span>Departure Date From</span>
+                    </sit-label>
+                    <mat-form-field class="w-100" appearance="outline">
+                        <input formControlName="depDateFrom" matInput [matDatepicker]="deDateFrom"
+                            [datePicker]="deDateFrom" />
+                        <mat-datepicker-toggle matSuffix [for]="deDateFrom">
+                        </mat-datepicker-toggle>
+                        <mat-datepicker #deDateFrom color="primary"></mat-datepicker>
+                    </mat-form-field>
+                    <sit-helper [control]="this.form.get('depDateFrom')"></sit-helper>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div fxLayout="column" sit-validate-input="depDateTo">
+                    <sit-label [require]="true">
+                        <span>Departure Date To</span>
+                    </sit-label>
+                    <mat-form-field class="w-100" appearance="outline">
+                        <input formControlName="depDateTo" matInput [matDatepicker]="deDateTo"
+                            [datePicker]="deDateTo" />
+                        <mat-datepicker-toggle matSuffix [for]="deDateTo">
+                        </mat-datepicker-toggle>
+                        <mat-datepicker #deDateTo color="primary"></mat-datepicker>
+                    </mat-form-field>
+                    <sit-helper [control]="this.form.get('depDateTo')"></sit-helper>
+                </div>
+            </div>
+        </div>
+        <!-- btn  -->
+        <div class="row">
+            <div class="col"></div>
+            <div class="col-6 col-lg-3 col-xl-2">
+                <div style="display: flex;">
+                    <div class="w-50">
+                        <button mat-raised-button color="primary" class="w-100" (click)="save()">Save</button>
+                    </div>
+                    <div class="w-50" style="padding-left: 10px;">
+                        <button mat-raised-button class="w-100" (click)="clear()">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-card>
+</div>

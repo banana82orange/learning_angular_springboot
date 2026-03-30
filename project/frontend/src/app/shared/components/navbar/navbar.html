@@ -1,0 +1,53 @@
+<nav class="navbar">
+  <div class="container-fluid navbar-inner">
+    <!-- Logo -->
+    <a routerLink="/home" class="navbar-logo">
+      <i class="bi bi-lightning-charge-fill logo-icon"></i>
+      <span class="logo-text">The Electric Stage</span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <ul class="nav-links d-none d-md-flex">
+      <li><a routerLink="/home" routerLinkActive="active" class="nav-link">Explore</a></li>
+      <li><a routerLink="/dashboard" routerLinkActive="active" class="nav-link">Dashboard</a></li>
+      <li><a routerLink="/home" class="nav-link">About</a></li>
+    </ul>
+
+    <!-- Search + Actions -->
+    <div class="navbar-actions d-none d-md-flex">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Search artists, venues..." />
+      </div>
+
+      <button class="theme-toggle" (click)="themeService.toggle()" [title]="themeService.isDark() ? 'Switch to Light' : 'Switch to Dark'">
+        <i class="bi" [class.bi-sun-fill]="themeService.isDark()" [class.bi-moon-fill]="!themeService.isDark()"></i>
+      </button>
+
+      <div class="user-avatar">
+        <img src="https://i.pravatar.cc/40?img=11" alt="Alex Rivers" />
+        <span class="d-none d-lg-inline">Alex Rivers</span>
+      </div>
+    </div>
+
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle d-md-none" (click)="toggleMenu()">
+      <i class="bi" [class.bi-list]="!mobileMenuOpen" [class.bi-x-lg]="mobileMenuOpen"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (mobileMenuOpen) {
+    <div class="mobile-menu">
+      <a routerLink="/home" class="mobile-nav-link" (click)="toggleMenu()">Explore</a>
+      <a routerLink="/home" class="mobile-nav-link" (click)="toggleMenu()">Bookings</a>
+      <a routerLink="/home" class="mobile-nav-link" (click)="toggleMenu()">About</a>
+      <hr class="mobile-divider" />
+      <button class="theme-toggle-mobile" (click)="themeService.toggle()">
+        <i class="bi" [class.bi-sun-fill]="themeService.isDark()" [class.bi-moon-fill]="!themeService.isDark()"></i>
+        {{ themeService.isDark() ? 'Light Mode' : 'Dark Mode' }}
+      </button>
+      <a routerLink="/dashboard" class="mobile-nav-link" (click)="toggleMenu()">Dashboard</a>
+    </div>
+  }
+</nav>

@@ -1,0 +1,6 @@
+{
+    "app": {
+        "hello": "สวัสดี {{value}}",
+        "title": "Translation Demo"
+    }
+}

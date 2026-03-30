@@ -1,0 +1,12 @@
+<div class="genre-filter">
+  <span class="filter-label">Filter by genre:</span>
+  @for (genre of genres; track genre) {
+    <button
+      class="genre-chip"
+      [class.active]="genre === selected"
+      (click)="select(genre)"
+    >
+      {{ genre }}
+    </button>
+  }
+</div>

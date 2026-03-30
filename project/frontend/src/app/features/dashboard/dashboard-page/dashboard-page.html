@@ -1,0 +1,112 @@
+<div class="dashboard-header">
+  <div class="live-status">
+    <span class="pulse-dot"></span>
+    LIVE OVERVIEW &bull; TOKYO STANDARD TIME
+  </div>
+  <div class="header-actions">
+    <h1 class="page-title">Dashboard</h1>
+    <div class="buttons">
+      <button class="btn-export"><i class="bi bi-download"></i> Export Report</button>
+      <button class="btn-manage"><i class="bi bi-plus-lg"></i> Manage</button>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid py-4">
+  
+  <!-- Stat Cards Row -->
+  <div class="row g-4 mb-4">
+    @for (stat of stats; track stat.label) {
+      <div class="col-12 col-md-6 col-xl-3">
+        <app-stat-card [stat]="stat" />
+      </div>
+    }
+  </div>
+
+  <!-- Chart & Best Performing Row -->
+  <div class="row g-4 mb-4">
+    <!-- Revenue Chart -->
+    <div class="col-12 col-xl-8">
+      <div class="dashboard-card h-100">
+        <div class="card-header-flex">
+          <div>
+            <h2 class="card-title">Revenue Trends</h2>
+            <p class="card-subtitle">Performance data across all venues</p>
+          </div>
+          <div class="time-filters">
+            <button class="filter-btn">Day</button>
+            <button class="filter-btn active">Month</button>
+            <button class="filter-btn">Year</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <app-revenue-chart />
+        </div>
+      </div>
+    </div>
+
+    <!-- Best Performing -->
+    <div class="col-12 col-xl-4">
+      <div class="dashboard-card h-100">
+        <h2 class="card-title mb-4">Best Performing</h2>
+        
+        <div class="event-promo-card">
+          <div class="promo-img"></div>
+          <div class="promo-content">
+            <span class="promo-badge">TOP TRENDING</span>
+            <h3>Neon Pulse 2024</h3>
+            <p>Global Stadium Tour &bull; Tokyo</p>
+          </div>
+        </div>
+
+        <div class="inventory-bar-wrap mt-4">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="inv-label">Ticket Inventory</span>
+            <span class="inv-value">98% Sold</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill w-98"></div>
+          </div>
+        </div>
+
+        <div class="mini-stats mt-4">
+          <div class="mini-stat">
+            <span class="label">TOTAL ATTENDANCE</span>
+            <span class="val">14.2k</span>
+          </div>
+          <div class="mini-stat">
+            <span class="label">EST. REVENUE</span>
+            <span class="val highlight">$1.2M</span>
+          </div>
+        </div>
+
+        <button class="btn-full-report mt-4">FULL EVENT REPORT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bookings Table -->
+  <div class="row">
+    <div class="col-12">
+      <div class="dashboard-card">
+        <div class="card-header-flex mb-4">
+          <div>
+            <h2 class="card-title">Global Bookings</h2>
+            <p class="card-subtitle">Real-time purchase stream from worldwide offices</p>
+          </div>
+          <div class="recent-avatars d-none d-sm-flex">
+            <div class="avatar-group">
+              <span class="avatar-circle" style="background: #4a2b66;">JL</span>
+              <span class="avatar-circle" style="background: #2b4a66;">SK</span>
+              <span class="avatar-circle" style="background: #662b3a;">MR</span>
+              <span class="avatar-circle-more">+12</span>
+            </div>
+            <button class="btn-view-all">VIEW ALL ACTIVITY</button>
+          </div>
+        </div>
+        
+        <app-booking-table />
+      </div>
+    </div>
+  </div>
+</div>

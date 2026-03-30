@@ -1,0 +1,50 @@
+@use '@angular/material' as mat;
+@import './dark.css';
+@include mat.core();
+
+// 1. กำหนดโครงสร้างสี (Base Configuration)
+html {
+  height: 100%;
+  // กำหนดสีพื้นฐานเป็น Azure Palette สำหรับ Light Mode
+  // @include mat.theme((color: (primary: mat.$azure-palette,
+  @include mat.theme((color: (primary: mat.$blue-palette,
+        tertiary: mat.$blue-palette, // ใช้สีฟ้าที่เข้มขึ้นเป็นตัวเสริม
+        theme-type: light),
+      typography: Roboto,
+      density: -3,
+    ));
+
+  color-scheme: light;
+}
+
+// 2. กำหนด Dark Mode Class
+.dark {
+  // สำหรับ Dark Mode แนะนำให้ระบุ theme-type: dark ชัดเจน
+  // เพื่อให้ระบบคำนวณ Contrast ของข้อความบนพื้นหลังให้ถูกต้อง
+  @include mat.theme((color: (primary: mat.$cyan-palette, // ใน Dark mode สี Cyan จะอ่านง่ายกว่า Blue ปกติ
+        tertiary: mat.$orange-palette, // ตัดกับสีมืดได้ดีมาก
+        theme-type: dark),
+    ));
+
+}
+
+// 3. จัดการ Body และ Global Styles
+body {
+  // ใช้ CSS Variables ของ Material 3 เพื่อให้เปลี่ยนตาม Theme อัตโนมัติ
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+  transition: background-color 0.3s ease; // เพิ่ม transition ให้ดู smooth เวลาเปลี่ยนโหมด
+}
+
+// แถม: ปรับสีพื้นหลังเฉพาะจุด (ถ้าต้องการให้ดูมีมิติ)
+.dark body {
+  // ถ้าต้องการพื้นหลังที่เข้มกว่าปกติ (เช่น Deep Navy)
+  --mat-sys-surface: var(--md-sys-color-surface-container-high);
+}
+
+.light body {
+  --mat-sys-surface: var(--md-sys-color-primary);
+}

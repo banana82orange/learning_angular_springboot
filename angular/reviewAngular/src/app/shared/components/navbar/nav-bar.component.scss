@@ -1,0 +1,48 @@
+/* Bootstrap-like Utilities (ถ้าไม่ได้ลง Bootstrap CSS แยก) */
+.d-flex {
+    display: flex;
+}
+
+.align-items-center {
+    align-items: center;
+}
+
+.justify-content-between {
+    justify-content: space-between;
+}
+
+.gap-3 {
+    gap: 1rem;
+}
+
+.me-2 {
+    margin-right: 0.5rem;
+}
+
+.mb-4 {
+    margin-bottom: 1.5rem;
+}
+
+.p-3 {
+    padding: 1rem;
+}
+
+@media (max-width: 991px) {
+    .d-lg-none {
+        display: block !important;
+    }
+
+    .d-none {
+        display: none !important;
+    }
+}
+
+@media (min-width: 992px) {
+    .d-lg-flex {
+        display: flex !important;
+    }
+
+    .d-lg-none {
+        display: none !important;
+    }
+}

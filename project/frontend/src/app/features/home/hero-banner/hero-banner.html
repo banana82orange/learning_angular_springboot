@@ -1,0 +1,26 @@
+<section class="hero-banner">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <!-- Decorative title text -->
+  <div class="hero-decorative-text" aria-hidden="true">Mann Headliner Wach</div>
+
+  <div class="container-fluid hero-content">
+    <span class="hero-badge">Featured Event</span>
+    <h1 class="hero-title">{{ event.title }}</h1>
+    <div class="hero-meta">
+      <span class="meta-item">
+        <i class="bi bi-calendar3"></i>
+        {{ event.date }}
+      </span>
+      <span class="meta-item">
+        <i class="bi bi-geo-alt"></i>
+        {{ event.venue }}
+      </span>
+    </div>
+    <a [routerLink]="['/event', event.id]" class="hero-cta">
+      Book Now From ${{ event.price }}
+      <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+<p>second-page works!</p>
+<section>
+    <form [formGroup]="form">
+        <input type="text" formControlName="name">
+        <input type="email" formControlName="email">
+        @if(form.get('name')?.invalid && form.get('name')?.touched){
+        <p>name is invalid</p>
+        }
+        <h1>disable</h1>
+        <button (click)="onDisable()">disable</button>
+        <button (click)="onEnable()">enable</button>
+        <h1>remove validator</h1>
+        <button (click)="onRemoveValidator()">remove validator</button>
+        <button (click)="onAddValidator()">add validator</button>
+    </form>
+    <button (click)="onSubmit()">submit</button>
+
+</section>

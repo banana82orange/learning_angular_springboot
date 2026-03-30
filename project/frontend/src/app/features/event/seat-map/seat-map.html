@@ -1,0 +1,24 @@
+<div class="seat-map-container">
+  
+  <!-- Stage Visual -->
+  <div class="stage-wrapper">
+    <div class="stage-curve">
+      <div class="stage-glow"></div>
+    </div>
+    <div class="stage-label">M a i n&nbsp; S t a g e&nbsp; E n t r a n c e</div>
+  </div>
+
+  <!-- Map Grid -->
+  <div class="grid-scroll">
+    <div class="seat-grid" [style.grid-template-columns]="'repeat(14, 1fr)'">
+      @for (seat of seats(); track trackById($index, seat)) {
+        <app-seat 
+          [seat]="seat"
+          [class.aisle-right]="seat.col === 7"
+          (seatClick)="toggleSeat(seat)"
+        />
+      }
+    </div>
+  </div>
+
+</div>

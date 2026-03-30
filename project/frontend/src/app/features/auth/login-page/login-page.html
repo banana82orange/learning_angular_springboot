@@ -1,0 +1,86 @@
+<div class="login-card">
+  <!-- Logo + Title -->
+  <div class="login-header">
+    <div class="login-logo">
+      <i class="bi bi-lightning-charge-fill"></i>
+    </div>
+    <h1 class="login-title">The Electric Stage</h1>
+    <p class="login-subtitle">ENTER THE DIGITAL VENUE</p>
+  </div>
+
+  <!-- Form -->
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form" novalidate>
+
+    <!-- Email -->
+    <div class="field-group">
+      <label class="field-label">Email Address</label>
+      <div class="input-wrapper" [class.error]="email?.invalid && email?.touched">
+        <i class="bi bi-envelope input-icon"></i>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="name@energy.com"
+          class="form-input"
+          id="login-email"
+          autocomplete="email"
+        />
+      </div>
+      @if (email?.invalid && email?.touched) {
+        <span class="field-error">Please enter a valid email address</span>
+      }
+    </div>
+
+    <!-- Password -->
+    <div class="field-group">
+      <div class="field-label-row">
+        <label class="field-label">Password</label>
+        <a href="#" class="forgot-link">Forgot?</a>
+      </div>
+      <div class="input-wrapper" [class.error]="password?.invalid && password?.touched">
+        <i class="bi bi-lock input-icon"></i>
+        <input
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="••••••••••"
+          class="form-input"
+          id="login-password"
+          autocomplete="current-password"
+        />
+        <button type="button" class="toggle-pw" (click)="togglePassword()">
+          <i class="bi" [class.bi-eye]="!showPassword()" [class.bi-eye-slash]="showPassword()"></i>
+        </button>
+      </div>
+      @if (password?.invalid && password?.touched) {
+        <span class="field-error">Password must be at least 6 characters</span>
+      }
+    </div>
+
+    <!-- Stay in Loop -->
+    <label class="checkbox-label">
+      <input type="checkbox" formControlName="stayInLoop" />
+      <span class="checkmark"></span>
+      Stay in the loop
+    </label>
+
+    <!-- Error Message -->
+    @if (errorMsg()) {
+      <div class="error-banner">{{ errorMsg() }}</div>
+    }
+
+    <!-- Submit -->
+    <button type="submit" class="submit-btn" [class.loading]="isLoading()" [disabled]="isLoading()">
+      @if (isLoading()) {
+        <span class="spinner"></span>
+      } @else {
+        GET ACCESS
+        <i class="bi bi-arrow-right"></i>
+      }
+    </button>
+  </form>
+
+  <!-- Footer -->
+  <p class="login-footer">
+    New to the stage?&nbsp;
+    <a routerLink="/auth/register" class="create-link">Create Account</a>
+  </p>
+</div>

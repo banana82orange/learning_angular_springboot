@@ -1,0 +1,53 @@
+<div class="dashboard-wrapper" [class.sidebar-collapsed]="!sidebarOpen()">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <i class="bi bi-lightning-charge-fill"></i>
+      </div>
+      <span class="logo-text">The Electric Stage</span>
+    </div>
+
+    <!-- Core Menu -->
+    <nav class="sidebar-nav">
+      <p class="nav-section-label">Core Menu</p>
+      @for (item of coreNav; track item.route) {
+      <a [routerLink]="item.route" routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }" class="nav-item">
+        <i class="bi {{ item.icon }}"></i>
+        <span>{{ item.label }}</span>
+      </a>
+      }
+
+      <p class="nav-section-label">Management</p>
+      @for (item of managementNav; track item.route) {
+      <a [routerLink]="item.route" routerLinkActive="active" class="nav-item">
+        <i class="bi {{ item.icon }}"></i>
+        <span>{{ item.label }}</span>
+      </a>
+      }
+    </nav>
+
+    <!-- Plan Info -->
+    <div class="sidebar-footer">
+      <div class="plan-badge">
+        <p class="plan-label">1&rsquo;sage Plan</p>
+        <p class="plan-name">Enterprise</p>
+        <div class="plan-bar">
+          <div class="plan-fill" style="width: 89%"></div>
+        </div>
+        <p class="plan-usage">89% full</p>
+      </div>
+      <button class="logout-btn" routerLink="/home">
+        <i class="bi bi-box-arrow-right"></i>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="dashboard-main">
+    <router-outlet />
+  </div>
+</div>

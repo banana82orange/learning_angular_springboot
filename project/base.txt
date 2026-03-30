@@ -1,0 +1,1 @@
+https://start.spring.io/#!type=maven-project&language=java&platformVersion=4.1.0-SNAPSHOT&packaging=jar&configurationFileFormat=properties&jvmVersion=25&groupId=com.userAuth&artifactId=demo&packageName=com.userAuth.demo&dependencies=jdbc,devtools,validation,lombok

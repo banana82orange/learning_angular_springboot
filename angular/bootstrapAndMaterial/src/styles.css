@@ -1,0 +1,26 @@
+:root {
+    /* กำหนด Design Tokens ของคุณเอง */
+    --primary-color: #6366f1;
+    --secondary-color: #f43f5e;
+    --border-radius-lg: 1rem;
+    --section-spacing: 5rem;
+
+    --bs-primary: var(--primary-color);
+    --bs-border-radius-lg: var(--border-radius-lg);
+}
+
+section {
+    padding-block: var(--section-spacing);
+    margin: 0px;
+}
+
+.section-b {
+    padding-block: var(--section-spacing);
+    margin: 0px;
+}
+
+
+.section-a {
+    padding-block: var(--section-spacing);
+    margin: 0px;
+}

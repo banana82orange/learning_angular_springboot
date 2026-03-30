@@ -1,0 +1,15 @@
+<section>
+
+    <input [(ngModel)]="inputSearch" placeholder="ค้นหาสินค้า..." />
+
+    <button (click)="refresh()">อัปเดตข้อมูล</button>
+
+    <ul>
+        @for (item of service.productsSignal(); track item.id) {
+        <li>{{ item.name }} - {{ item.price }}</li>
+        } @empty {
+        <li>ไม่พบสินค้า</li>
+        }
+    </ul>
+
+</section>

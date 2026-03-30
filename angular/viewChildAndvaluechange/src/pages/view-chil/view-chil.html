@@ -1,0 +1,23 @@
+<section class="container">
+    <article class="row">
+        <app-user-profile-component [userId]="currentUserId"></app-user-profile-component>
+        <button mat-button (click)="triggerChild()">เปลี่ยน User</button>
+        <button mat-button (click)="openModal()">เปิด Modal</button>
+    </article>
+    <article class="row">
+        <div #myBox class="box col-6">
+            ฉันคือกล่องที่จะโดนเปลี่ยนสี
+        </div>
+        <button mat-button (click)="changeColor()">เปลี่ยนสี</button>
+    </article>
+
+    <article class="row">
+        <div class="col-12">
+            <div #myListBox class="box col-2 text-center">1</div>
+            <div #myListBox class="box col-2 text-center">2</div>
+            <div #myListBox class="box col-2 text-center">3</div>
+        </div>
+        <button class="col-6" (click)="changeColorAll()">เปลี่ยนสีทั้งหมด</button>
+    </article>
+    <app-child-modal-component></app-child-modal-component>
+</section>

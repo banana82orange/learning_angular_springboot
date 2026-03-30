@@ -1,0 +1,37 @@
+<section class="row">
+    <div class="row w-100vw">
+        <div class="col-12">
+            <h1 class="text-center">for test obserable</h1>
+        </div>
+    </div>
+    <div class="col-6">
+        <input [(ngModel)]="searchTerm" maxlength="20" />
+    </div>
+    <div class="col-6">
+        <button (click)="onGetClick()">clickme</button>
+        <button (click)="onPostClick()">clickme</button>
+        <button (click)="onPostClickWithoutAuth()">clickme No Header Bearer</button>
+    </div>
+    <!-- @if (products$ | async ; as products) {
+    <div>
+        @for (item of products; track item.id) {
+        <p>{{ item.name }}</p>
+        } @empty {
+        <p class="fs-1">ไม่พบสินค้า</p>
+        }
+    </div>
+    } -->
+
+
+    <div>
+        @for (item of signalProduct(); track item.id) {
+        <p>{{ item.name }}</p>
+        } @empty {
+        <p>ไม่พบสินค้า</p>
+        }
+    </div>
+    <p class="mt-50 fs-1">.fs-1 text</p>
+
+
+
+</section>

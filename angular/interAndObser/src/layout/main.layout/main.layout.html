@@ -1,0 +1,31 @@
+<mat-sidenav-container class="sidenav-container">
+    <mat-sidenav #drawer mode="over" [fixedInViewport]="true">
+        <mat-toolbar color="primary">Menu</mat-toolbar>
+        <mat-nav-list (click)="drawer.close()">
+            <a mat-list-item routerLink="/">Home</a>
+            <a mat-list-item routerLink="/second">Second</a>
+        </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content-wrapper">
+        <mat-toolbar color="primary" class="modern-toolbar">
+            <button mat-icon-button class="mobile-menu-btn" (click)="drawer.toggle()">
+                <mat-icon>menu</mat-icon>
+            </button>
+            <span class="logo">BRAND</span>
+            <span class="spacer"></span>
+            <div class="desktop-menu">
+                <button mat-button routerLink="/">Home</button>
+                <button mat-button routerLink="/second">Second</button>
+            </div>
+        </mat-toolbar>
+
+        <main class="main-content">
+            <router-outlet></router-outlet>
+        </main>
+
+        <footer class="modern-footer">
+            <p>© 2024 Your Brand Name. All rights reserved.</p>
+        </footer>
+    </mat-sidenav-content>
+</mat-sidenav-container>

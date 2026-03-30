@@ -1,0 +1,7 @@
+<section>
+    <p>fulltext : {{ text }}</p>
+    <p>truncate 5 : {{ text | truncatePipe:5 }}</p>
+    <p>truncate 5 banana : {{ text | truncatePipe:5:' banana' }}</p>
+    <p>capitalize : {{ text | capitalize }}</p>
+    <p>safeHtml : {{ html | safeHtml }}</p>
+</section>

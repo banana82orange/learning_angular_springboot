@@ -1,0 +1,16 @@
+<section>
+    <form [formGroup]="form">
+        <input type="text" formControlName="name">
+        <input type="text" formControlName="age">
+    </form>
+    <article>
+        <h2>using signal</h2>
+        <p>{{ signalName() }}</p>
+        <p>{{ signalAge() }}</p>
+    </article>
+    <article>
+        <h2>using signal form</h2>
+        <p>{{ signalForm().value.name }}</p>
+        <p>{{ signalForm().value.age }}</p>
+    </article>
+</section>

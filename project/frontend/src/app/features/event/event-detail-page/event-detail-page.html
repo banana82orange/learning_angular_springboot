@@ -1,0 +1,93 @@
+<div class="event-detail-wrapper">
+
+  <!-- Top Navigation Bar -->
+  <div class="detail-top-nav d-md-none">
+    <button class="back-btn" (click)="goBack()">
+      <i class="bi bi-arrow-left"></i>
+    </button>
+  </div>
+
+  <div class="container-fluid py-4 py-lg-5">
+
+    <!-- Desktop Back Button -->
+    <button class="back-btn d-none d-md-inline-flex mb-4" (click)="goBack()">
+      <i class="bi bi-arrow-left"></i> Back to Explore
+    </button>
+
+    <div class="row g-4 g-xl-5">
+      <!-- Left Column: Event Hero & Seat Map -->
+      <div class="col-12 col-lg-8 left-col">
+
+        <!-- Event Header -->
+        <div class="event-header mb-5">
+          <div class="tags mb-3">
+            @for (tag of event.tags; track tag) {
+            <span class="badge-genre {{ tag === 'Live Event' ? 'badge-live' : 'badge-electronic' }}">
+              {{ tag | uppercase }}
+            </span>
+            }
+          </div>
+
+          <h1 class="event-title">{{ event.title }}</h1>
+
+          <div class="event-meta">
+            <span class="meta-item"><i class="bi bi-calendar3"></i> {{ event.date | uppercase }}</span>
+            <span class="meta-item"><i class="bi bi-geo-alt-fill"></i> {{ event.venue | uppercase }}, {{ event.city |
+              uppercase }}</span>
+          </div>
+        </div>
+
+        <!-- Seat Selection Title -->
+        <div class="seat-selection-header mb-4">
+          <div>
+            <h2 class="section-title">Select Your Experience</h2>
+            <p class="section-text">Choose your seats from the interactive map below. Premium zones feature 360&deg;
+              spatial audio synchronization.</p>
+          </div>
+
+          <!-- Legend -->
+          <div class="seat-legend">
+            <div class="legend-item">
+              <div class="seat-indicator available"></div> Available
+            </div>
+            <div class="legend-item">
+              <div class="seat-indicator reserved"></div> Reserved
+            </div>
+            <div class="legend-item">
+              <div class="seat-indicator sold"></div> Sold Out
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Seat Map -->
+        <app-seat-map [maxSelectable]="maxSeats" (selectionChange)="onSelectionChange($event)">
+        </app-seat-map>
+
+      </div>
+      <!-- Right Column: Sidebar -->
+      <div class="col-12 col-lg-4 right-col ps-lg-5">
+
+        <!-- About Section -->
+        <div class="sidebar-card mb-4">
+          <h3 class="card-heading"><i class="bi bi-info-circle-fill"></i> About</h3>
+          <p class="card-text">
+            Experience the zenith of audio-visual performance as Neon Pulse takes over the Cyber Arena.
+            Featuring a custom 360-degree spatial audio system and synchronized drone displays.
+            This is the premiere event of the season.
+          </p>
+        </div>
+
+        <!-- Venue Section -->
+        <app-venue-info [venueName]="event.venue" [city]="event.city" sector="Sector 7G">
+        </app-venue-info>
+
+        <!-- Order Summary (Sticky) -->
+        <div class="sticky-order-summary">
+          <app-order-summary [selectedSeats]="selectedSeats()" [totalPrice]="totalPrice()">
+          </app-order-summary>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

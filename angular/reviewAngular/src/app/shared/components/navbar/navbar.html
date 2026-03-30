@@ -1,0 +1,62 @@
+<mat-toolbar color="primary" class="navbar-fixed elevation-z4">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
+
+        <div class="d-flex align-items-center">
+            <button mat-icon-button class="d-xxl-none me-2" (click)="toggleMenu()">
+                <mat-icon>menu</mat-icon>
+            </button>
+            <span class="brand-logo">Review Angular</span>
+        </div>
+
+        <div class="d-none d-xxl-flex align-items-center flex-grow-1 overflow-hidden w-100">
+            <div
+                class="menu-scroll-container d-flex align-items-center gap-2 flex-grow-1 overflow-x-auto overflow-y-hidden px-2">
+                @for (item of listMenu; track $index) {
+                <button mat-button [routerLink]="item.path" class="text-nowrap flex-shrink-0">
+                    {{item.name}}
+                </button>
+                }
+            </div>
+
+            <div class="flex-shrink-0 ms-3">
+                <button mat-icon-button (click)="toggleTheme()">
+                    <mat-icon>{{ changeTheme.isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+                </button>
+            </div>
+        </div>
+
+        <div class="d-xxl-none">
+            <button mat-icon-button (click)="toggleTheme()">
+                <mat-icon>{{ changeTheme.isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+            </button>
+        </div>
+    </div>
+</mat-toolbar>
+
+<mat-sidenav-container class="sidenav-overlay-container" [hasBackdrop]="true" (backdropClick)="sidenav.close()">
+    <mat-sidenav #sidenav mode="over" class="mobile-drawer d-block d-xxl-none">
+        <div class="p-3" style="width: 280px;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="m-0">Menu</h3>
+                <button mat-icon-button (click)="sidenav.close()">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+
+            <mat-nav-list>
+                @for (item of listMenu; track item.name) {
+                <a mat-list-item [routerLink]="item.path" (click)="sidenav.close()" routerLinkActive="active-list-item">
+                    <mat-icon matListItemIcon>{{item.icon}}</mat-icon>
+                    <span matListItemTitle>{{item.name}}</span>
+                </a>
+                }
+            </mat-nav-list>
+        </div>
+    </mat-sidenav>
+    <mat-sidenav-content></mat-sidenav-content>
+</mat-sidenav-container>
+
+<mat-menu #profileMenu="matMenu">
+    <button mat-menu-item><mat-icon>person</mat-icon> Profile</button>
+    <button mat-menu-item><mat-icon>settings</mat-icon> Settings</button>
+</mat-menu>

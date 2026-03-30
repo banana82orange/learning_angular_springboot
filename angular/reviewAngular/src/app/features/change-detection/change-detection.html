@@ -1,0 +1,10 @@
+<section>
+    <div class="p-4 border rounded shadow-sm">
+        <h3>Count: {{ count }}</h3>
+        <p class="text-muted">Status: {{ status }}</p>
+    </div>
+    <div class="p-4 border rounded shadow-sm">
+        <h3>Count: {{ countingWithButton }}</h3>
+        <button (click)="increment()">Click Me (Auto Detect)</button>
+    </div>
+</section>

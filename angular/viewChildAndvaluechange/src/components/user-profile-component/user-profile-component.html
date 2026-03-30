@@ -1,0 +1,11 @@
+<section>
+    <p>กำลังแสดงข้อมูลของ ID: {{ userId }}</p>
+    <p>กำลังแสดงข้อมูลของ ID: {{ userIdSignal() }}</p>
+    <button mat-flat-button
+        style="--mdc-filled-button-container-color: #ff5722; --mdc-filled-button-label-text-color: #ffffff;"
+        (click)="changeUserService()">เปลี่ยน service User</button>
+    <div>
+        <p>test-inject-service</p>
+        <app-test-inject-service></app-test-inject-service>
+    </div>
+</section>

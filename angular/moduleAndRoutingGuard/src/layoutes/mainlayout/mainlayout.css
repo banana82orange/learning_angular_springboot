@@ -1,0 +1,35 @@
+.nav {
+    display: flex;
+    flex-direction: row;
+}
+
+.main-icon {
+    display: flex;
+    flex-direction: row;
+    justify-items: center;
+    align-items: center;
+}
+
+.list-page {
+    display: flex;
+    flex-direction: row;
+    justify-items: center;
+    align-items: center;
+    column-gap: 25px;
+}
+
+.tail-nav {
+    display: flex;
+    flex-direction: row;
+    justify-items: center;
+    align-items: center;
+    column-gap: 25px;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    background-color: gray;
+}

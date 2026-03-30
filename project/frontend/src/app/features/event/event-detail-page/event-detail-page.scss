@@ -1,0 +1,148 @@
+@import '../../../../styles.scss';
+
+.event-detail-wrapper {
+  padding-bottom: 80px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--transition-fast);
+
+  &:hover { color: var(--accent-primary); }
+  i { font-size: 1.1rem; }
+}
+
+.detail-top-nav {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+// ── Event Header ──────────────────────────────
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.event-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  margin: 0 0 16px;
+  line-height: 1;
+}
+
+.event-meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+
+    i { color: var(--accent-primary); font-size: 16px; }
+  }
+}
+
+// ── Seat Selection Header ─────────────────────
+.seat-selection-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+
+  .section-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 0 0 8px;
+  }
+
+  .section-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    max-width: 460px;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+.seat-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .seat-indicator {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+
+    &.available { background: var(--accent-secondary); }
+    &.reserved { background: rgba(255, 255, 255, 0.2); }
+    &.sold { background: #ff3366; }
+  }
+}
+
+// ── Sidebar Cards ─────────────────────────────
+.sidebar-card {
+  @include card-base;
+  padding: 24px;
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 16px;
+
+  i { color: var(--accent-primary); font-size: 18px; }
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.sticky-order-summary {
+  position: sticky;
+  top: 90px;
+}

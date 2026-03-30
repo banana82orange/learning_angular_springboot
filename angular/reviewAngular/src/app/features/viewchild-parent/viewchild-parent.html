@@ -1,0 +1,7 @@
+<section>
+    <h1>viewchild-parent</h1>
+    <app-view-child-com #childElement></app-view-child-com>
+    <input #myinput type="text" class="input101" appAutofocus>
+    <button (click)="checkChild()">Check Child</button>
+    <button appDebounceClick (debounceClick)="checkChild()" [debounceTime]="2000">Check Child Debounce</button>
+</section>

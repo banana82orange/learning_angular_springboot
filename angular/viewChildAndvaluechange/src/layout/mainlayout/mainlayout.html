@@ -1,0 +1,26 @@
+<nav>
+    <h1>routerLink</h1>
+    <a routerLink="/" routerLinkActive="active">
+        Home
+    </a>
+    <ul>
+        <li><a routerLink="/home">Home</a></li>
+        <li><a routerLink="/home/viewChildren">viewChildren</a></li>
+        <li><a routerLink="/contract">contract</a></li>
+        <li><a routerLink="/products">Products</a></li>
+    </ul>
+    <button (click)="changePage()">changePage</button>
+    <button (click)="changeLanguage()">{{signalLang()}}</button>
+    <h1>href make page reload</h1>
+    <ul>
+        <li><a href="/home">Home</a></li>
+        <li><a href="/viewChildren">viewChildren</a></li>
+        <li><a href="/contract">contract</a></li>
+    </ul>
+</nav>
+<main>
+    <router-outlet></router-outlet>
+</main>
+<footer>
+    <p>footer</p>
+</footer>

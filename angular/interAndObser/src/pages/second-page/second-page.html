@@ -1,0 +1,62 @@
+<section class="row">
+    <div class="col-12">
+        <div class="text-center" [translate]="'app.hello'" [translateParams]="{value: 'John'}"></div>
+        <div class="text-end">{{ 'app.hello' | translate:{value: 'John'} }}</div>
+        <div class="text-start">{{ 'app.hello' | translate:{value: 'John'} }}</div>
+    </div>
+    <button mat-raised-button color="primary" (click)="onGetLangClick()">change lang</button>
+    <h1 class="text-center">header page 2</h1>
+    <p>second-page works!</p>
+
+    <input class="col-6" [(ngModel)]="searchTerm" />
+    <button class="col-6" color="primary" (click)="onGetClick()">click me</button>
+
+
+    @for (item of resultInSignal(); track item.id) {
+    <p>{{ item.name }}</p>
+    } @empty {
+    <p>ไม่พบสินค้า</p>
+    }
+
+    <div class="row">
+        <div class="col text-center">
+            <div>field a</div>
+        </div>
+        <div class="col text-center">
+            <div>field b</div>
+        </div>
+    </div>
+    <div class="container text-center">
+        <div class="row">
+            <div class="col">
+                <div class="d-inline p-2 text-bg-primary">d-inline</div>
+
+            </div>
+            <div class="col">
+                Column
+            </div>
+            <div class="col">
+                Column
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-6">
+            <mat-card MatCardAppearance="outlined">
+                <img mat-card-image src="https://cdn.pixabay.com/photo/2015/04/23/22/00/tree-736885_1280.jpg">
+                <mat-card-header>
+                    <mat-card-title>Card Title</mat-card-title>
+                    <mat-card-subtitle>Card Subtitle</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <p>Card Content</p>
+                </mat-card-content>
+                <mat-card-actions>
+                    <button mat-button>Action 1</button>
+                    <button mat-button>Action 2</button>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+    </div>
+
+</section>

@@ -1,0 +1,11 @@
+<div class="container mt-5 p-4 border rounded bg-light">
+    <h2>ดึงค่าจาก Routing</h2>
+    <hr>
+    <ul>
+        <li><strong>Path ID:</strong> {{ productId }}</li>
+        <li><strong>Query Params (category):</strong> {{ category }}</li>
+        <li><strong>State Data (discount):</strong> {{ discount }}</li>
+        <li><strong>State Data (discountHistory):</strong> {{ discountHistory }}</li>
+    </ul>
+    <button mat-stroked-button (click)="goBack()">กลับหน้าหลัก</button>
+</div>

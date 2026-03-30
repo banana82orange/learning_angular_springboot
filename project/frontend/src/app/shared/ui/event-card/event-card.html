@@ -1,0 +1,29 @@
+<article class="event-card" [routerLink]="['/event', event.id]">
+  <!-- Image -->
+  <div class="card-image">
+    <div class="card-img-placeholder" [style.background]="'linear-gradient(135deg, #1a1a26, #2a0a3a)'">
+      <i class="bi bi-music-note-beamed"></i>
+    </div>
+    <span class="price-badge">${{ event.price }}</span>
+    <button class="favorite-btn" (click)="toggleFavorite($event)" [class.active]="favorited">
+      <i class="bi" [class.bi-heart-fill]="favorited" [class.bi-heart]="!favorited"></i>
+    </button>
+  </div>
+
+  <!-- Body -->
+  <div class="card-body">
+    <h3 class="card-title">{{ event.title }}</h3>
+    <p class="card-artist">{{ event.artist }}</p>
+
+    <div class="card-meta">
+      <span class="meta-item">
+        <i class="bi bi-calendar3"></i>
+        {{ event.date }}
+      </span>
+      <span class="meta-item">
+        <i class="bi bi-geo-alt"></i>
+        {{ event.venue }}
+      </span>
+    </div>
+  </div>
+</article>
