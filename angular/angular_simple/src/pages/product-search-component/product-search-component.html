@@ -1,0 +1,35 @@
+<section>
+    <h2>topics</h2>
+    <ul>
+        <li>RxJS</li>
+        <li>toSignal</li>
+        <li>debounceTime</li>
+        <li>distinctUntilChanged</li>
+        <li>switchMap</li>
+    </ul>
+
+    <div class="search-box">
+        <h2>ค้นหาสินค้า</h2>
+
+        <input [formControl]="searchControl" placeholder="พิมพ์เพื่อค้นหา (เช่น Angular)..." class="search-input">
+
+        @if (isLoading()) {
+        <div class="loader">🔍 กำลังค้นหาข้อมูล...</div>
+        }
+
+        <ul class="result-list">
+            @for (item of products(); track item.id) {
+            <li>{{ item.name }} - {{ item.price }}฿</li>
+            } @empty {
+            @if (!isLoading() && searchControl.value) {
+            <li class="no-data">ไม่พบสินค้าที่ตรงกับ "{{ searchControl.value }}"</li>
+            }
+            }
+        </ul>
+    </div>
+
+    <app-reusable-autocomplete [searchSource]="searchUserFn" placeholder="ค้นหาสินค้า (Component)"
+        (selected)="onProductSelected($event)"></app-reusable-autocomplete>
+
+
+</section>

@@ -1,0 +1,21 @@
+<section>
+    <h2>topics</h2>
+    <ul>
+        <li>pipes</li>
+    </ul>
+    <div class="form-container">
+        <form [formGroup]="priceForm">
+            <label>ระบุราคา:</label>
+            <input type="number" formControlName="amount" />
+
+            @if (priceForm.get('amount')?.invalid) {
+            <small style="color: red;">กรุณากรอกตัวเลขที่ถูกต้อง</small>
+            }
+        </form>
+
+        <hr>
+        <p>ราคาที่คำนวณแล้ว: <strong>{{ priceSignal() | thaiBaht }}</strong></p>
+        <app-currency-input-component [(value)]="price" />
+        <input #inputRef [value]="formattedAmount()" (input)="onInput($event)" inputmode="decimal" />
+    </div>
+</section>

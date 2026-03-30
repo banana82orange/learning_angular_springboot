@@ -1,0 +1,52 @@
+<section class="section">
+    <h2>topics</h2>
+    <ul>
+        <li>topics signal</li>
+        <li>topics effect</li>
+        <li>topics computed</li>
+        <li>topics input</li>
+        <li>topics output</li>
+    </ul>
+    <h1>Counter: {{ this.count() }}</h1>
+    <strong>
+        {{isEven() ? 'เลขคู่' : 'เลขคี่' }}
+    </strong>
+    <div class="">
+        <button (click)="testClick() "> testClick </button>
+        <button (click)="increament() "> plus number </button>
+        <button (click)="decreament() "> minus number </button>
+    </div>
+
+    <h2>AutoComplete</h2>
+    <div>
+        <div [formGroup]="this.formInput">
+            <input formControlName="nationalityName">
+            <input formControlName="nationalityCode">
+
+
+        </div>
+        <div class="flex">
+            <h1>button component</h1>
+            <app-sit-button [page]="'S'" (btnSearch)="searchNationality()" [permission]="this.permission"
+                (btnClear)="searchNationality()"></app-sit-button>
+        </div>
+        <!-- <sit-autocomplete type="A" class="text-uppercase" placeholder="nanationality"
+            [controlValue]="this.formInput.controls.nationalityName"
+            [controlKey]="this.formInput.controls.nationalityCode" [listResult]="this.nationalityList"
+            [valueChange]="nationalityAutocomplete$" (selectValue)="selectNationality($event)" [debounceTime]="1"
+            (searchValue)="searchNationality()" data-testid="autocomplete-nation">
+        </sit-autocomplete> -->
+
+
+        <sit-autocomplete type="A" class="text-uppercase" placeholder="nanationality"
+            [controlValue]="this.formInput.controls.nationalityName"
+            [controlKey]="this.formInput.controls.nationalityCode" [listResult]="this.nationalityListSignal()"
+            [valueChange]="nationalityAutocomplete$" (selectValue)="selectNationality($event)" [debounceTime]="1"
+            (searchValue)="searchNationality()" data-testid="autocomplete-nation">
+        </sit-autocomplete>
+    </div>
+</section>
+
+<!-- <app-alert-dialog></app-alert-dialog> -->
+<app-sit-button-icon type="VIEW" (btnClick)="openMyDialog()"></app-sit-button-icon>
+<app-card-modal [name]="name()" [email]="email()" [age]="age()" (agePlusTen)="onAgePlusTen($event)"></app-card-modal>

@@ -1,0 +1,74 @@
+<section>
+    <h2>topics</h2>
+    <ul>
+        <li>Validators</li>
+        <li>asyncValidators</li>
+    </ul>
+
+
+
+    <div class="form-container">
+        <h2>สมัครสมาชิก</h2>
+
+        <div class="input-group">
+            <label>Username:</label>
+            <input [formControl]="usernameControl" placeholder="ลองพิมพ์ 'admin'...">
+
+            @if (isChecking()) {
+            <span class="status checking">⏳ กำลังตรวจสอบ...</span>
+            }
+        </div>
+
+        @if (usernameControl.invalid && usernameControl.dirty) {
+        <div class="error-msg">
+            @if (usernameControl.hasError('required')) {
+            <p>❌ กรุณากรอกชื่อผู้ใช้</p>
+            }
+            @if (usernameControl.hasError('usernameTaken')) {
+            <p>❌ ชื่อนี้มีคนใช้ไปแล้ว ลองชื่ออื่นนะ</p>
+            }
+        </div>
+        }
+
+        @if (usernameControl.valid && !isChecking()) {
+        <p class="success-msg">✅ ชื่อนี้ใช้งานได้!</p>
+        }
+
+        <hr>
+        <p>ค่าปัจจุบันใน Signal: <strong>{{ usernameValue() }}</strong></p>
+        <button [disabled]="usernameControl.invalid || isChecking()">ถัดไป</button>
+    </div>
+
+    <div class="form-container">
+        <h2>productNameControl</h2>
+
+        <div class="input-group">
+            <label>productNameControl:</label>
+            <input [formControl]="productNameControl" placeholder="ลองพิมพ์อะไรก็ได้">
+        </div>
+
+        @if (productNameControl.invalid && submitAttempted()) {
+        <div class="error-msg">
+            @if (productNameControl.hasError('required')) {
+            <p>❌ กรุณากรอกชื่อสินค้า</p>
+            }
+            @if (productNameControl.hasError('minlength')) {
+            <p>❌ กรุณากรอกชื่อสินค้าอย่างน้อย 3 ตัวอักษร</p>
+            }
+
+        </div>
+        }
+
+        @if (productNameControl.valid) {
+        <p class="success-msg">✅ ชื่อนี้ใช้งานได้!</p>
+        }
+    </div>
+    <div class="from-check">
+        <!-- <input class="input-checkbox" #checkRef type="checkbox" (change)="onToggleCheckbox(checkRef.checked)"> -->
+        <input class="input-checkbox" type="checkbox" (change)="onToggleCheckbox($event.target.checked)">
+        <label>จดทะเบียนในนามบริษัท</label>
+    </div>
+    <button (click)="onSubmit()">Submit</button>
+    <button (click)="removeValidators()">Remove Validators</button>
+    <button (click)="addValidators()">Add Validators</button>
+</section>

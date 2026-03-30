@@ -1,0 +1,7 @@
+.section {
+    background-color: var(--mat-sys-surface);
+    color: var(--mat-sys-on-surface);
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+}

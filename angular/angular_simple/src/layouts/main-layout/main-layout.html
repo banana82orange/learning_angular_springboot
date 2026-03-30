@@ -1,0 +1,57 @@
+<header>
+    <p class="header">header</p>
+    <nav class="navbar">
+        <a href="/">Signal Input Output</a>
+        <a href="/form-validator">Form Validator</a>
+        <a href="/product-search-component">Product Search Component</a>
+        <a href="/second">Second</a>
+        <a href="/pipes">Pipes</a>
+        <a href="/text-inper-polcation-and-binding">Text Inper Polcation And Binding</a>
+        <a href="/mv-and-bootstrap">MV And Bootstrap</a>
+        <button mat-icon-button (click)="themeService.toggleTheme()">
+            <mat-icon>
+                <!-- {{ themeService.isDarkMode() ? 'light_mode' : 'dark_mode' }} -->
+                {{ themeService.isDarkMode() | changeTheme }}
+            </mat-icon>
+        </button>
+
+    </nav>
+    <mat-toolbar color="primary" class="app-toolbar">
+        <div class="left-toolbar">
+            <button mat-icon-button class="menu-button">
+                <mat-icon>menu</mat-icon>
+            </button>
+
+            <span>My App Logo</span>
+        </div>
+
+        <span class="spacer"></span>
+
+        <div class="nav-links">
+            <a href="/">Signal Input Output</a>
+            <a href="/form-validator">Form Validator</a>
+            <a href="/product-search-component">Product Search Component</a>
+            <a href="/second">Second</a>
+            <a href="/pipes">Pipes</a>
+            <a href="/text-inper-polcation-and-binding">Text Inper Polcation And Binding</a>
+            <a href="/mv-and-bootstrap">MV And Bootstrap</a>
+            <button mat-button>โปรแกรม</button>
+            <button mat-button>บริการ</button>
+            <button mat-icon-button aria-label="แจ้งเตือน">
+                <mat-icon>notifications</mat-icon>
+            </button>
+            <button mat-icon-button aria-label="โปรไฟล์">
+                <mat-icon>account_circle</mat-icon>
+            </button>
+        </div>
+    </mat-toolbar>
+
+</header>
+
+<main class="container-fluid">
+    <router-outlet></router-outlet>
+</main>
+
+<footer>
+    <p class="footer">footer</p>
+</footer>

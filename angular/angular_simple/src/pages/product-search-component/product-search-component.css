@@ -1,0 +1,33 @@
+.search-box {
+    padding: 20px;
+    max-width: 400px;
+    font-family: sans-serif;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.loader {
+    color: #666;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.result-list {
+    list-style: none;
+    padding: 0;
+}
+
+.result-list li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+.no-data {
+    color: #999;
+}

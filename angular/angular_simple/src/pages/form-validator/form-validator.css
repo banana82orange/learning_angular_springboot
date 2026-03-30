@@ -1,0 +1,42 @@
+.form-container {
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    width: 300px;
+}
+
+.input-group {
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.error-msg {
+    color: red;
+    font-size: 0.8rem;
+}
+
+.success-msg {
+    color: green;
+    font-size: 0.8rem;
+}
+
+.status.checking {
+    font-size: 0.7rem;
+    color: #666;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.input-checkbox {
+    width: auto;
+}
+
+.from-check {
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: row;
+}

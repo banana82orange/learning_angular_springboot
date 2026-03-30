@@ -1,0 +1,45 @@
+@use '@angular/material' as mat;
+@use './_theme-colors.scss' as theme;
+
+
+@include mat.core();
+
+$light-theme: mat.define-theme((color: (theme-type: light,
+                primary: theme.$primary-palette,
+                tertiary: theme.$tertiary-palette,
+            ),
+            typography: (brand-family: 'Roboto, sans-serif',
+                plain-family: 'Roboto, sans-serif',
+            ),
+
+        ));
+
+$dark-theme: mat.define-theme((color: (theme-type: dark,
+                primary: theme.$primary-palette,
+                tertiary: theme.$tertiary-palette,
+            ),
+        ));
+
+
+html {
+    height: 100%;
+    // @include mat.all-component-themes($dark-theme);
+
+    @include mat.theme($light-theme);
+
+    transition: background-color 0.3s ease;
+}
+
+body {
+    background: var(--mat-sys-surface);
+    color: var(--mat-sys-on-surface);
+}
+
+
+
+.dark-mode {
+    @include mat.all-component-colors($dark-theme);
+    --mat-sys-surface: #000000; // พื้นหลังดำสนิท
+    --mat-sys-on-surface: #ffffff; // ตัวอักษรขาวจั๊วะ
+    --mat-sys-primary: #97a5ff; // บังคับใช้ Primary เฉดที่สว่างมาก
+}

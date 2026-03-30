@@ -1,0 +1,48 @@
+<section>
+    <h2>topics</h2>
+    <ul>
+        <li>text interpolation</li>
+        <li>text binding</li>
+    </ul>
+    <div class="card">
+        <h2>เครื่องมือบันทึกแต้ม: {{ title }}</h2>
+
+        @if (count() === 0) {
+        <p>ยังไม่มีคะแนน เริ่มกดปุ่มด้านล่างได้เลย!</p>
+        } @else {
+        <p [style.color]="statusColor()">แต้มปัจจุบัน: <strong>{{ count() }}</strong></p>
+        }
+
+        <button [disabled]="count() >= 10" (click)="increment()">
+            เพิ่มแต้ม
+        </button>
+
+        <button (click)="reset()">เริ่มใหม่</button>
+
+        <hr>
+
+        <h4>ประวัติการกด:</h4>
+        <ul>
+            @for (log of history(); track $index) {
+            <li>ครั้งที่ {{ $index + 1 }}: เพิ่มเป็น {{ log }} แต้ม</li>
+            } @empty {
+            <li>ยังไม่มีประวัติ</li>
+            }
+        </ul>
+    </div>
+</section>
+
+<!-- full format @for -->
+<!-- 
+addition 
+@for (item of items(); track item.id; let i = $index; let first = $first; let count = $count) {
+  <div [class.is-first]="first">
+    {{ i + 1 }} / {{ count }}: {{ item.name }}
+  </div>
+} @empty {
+  <p>ไม่มีข้อมูลในรายการ</p>
+
+
+Implicit Variables
+  
+} -->
